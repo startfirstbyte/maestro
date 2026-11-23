@@ -1,0 +1,16 @@
+{
+  "name": "maestro",
+  "version": "0.2.0",
+  "description": "Nhạc trưởng của session: điều phối nhiều agent để tiết kiệm token (orchestrate), phản biện kế hoạch khi planning (critical-thinking, mặc định tắt) và tự động review Pull Request (review-pr).",
+  "author": { "name": "namnt" },
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "reviewSkill": {
+      "type": "string",
+      "title": "Skill review PR",
+      "description": "Tên skill Auto review PR dùng (vd pr-review). Để trống: tự tìm skill review của project, không có thì dùng code-review.",
+      "default": ""
+    }
+  }
+}

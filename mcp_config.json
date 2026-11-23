@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "panel": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/ui/server.mjs", "--data-dir=${PLUGIN_DATA}"]
+    }
+  }
+}

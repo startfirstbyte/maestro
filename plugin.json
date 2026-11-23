@@ -1,0 +1,14 @@
+{
+  "name": "maestro",
+  "displayName": "Maestro",
+  "version": "0.2.0",
+  "description": "Nhạc trưởng của session: bộ công cụ điều phối nhiều agent để tiết kiệm token (orchestrate), phản biện kế hoạch khi planning (critical-thinking, mặc định tắt) và tự động review Pull Request (review-pr).",
+  "author": {
+    "name": "namnt"
+  },
+  "suggestedPrompts": [
+    "Lập kế hoạch và chia task con cho model rẻ hơn theo skill orchestrate",
+    "Review Pull Request vừa tạo với skill review-pr",
+    "Điều phối nhiều agent để thực hiện yêu cầu lớn nhiều bước"
+  ]
+}

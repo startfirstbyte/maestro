@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maestro</title>
+    <style>
+      :root {
+        --bg: var(--color-background-primary, #ffffff);
+        --bg-card: var(--color-background-secondary, #f8f9fa);
+        --bg-subtle: var(--color-background-secondary, #f3f4f6);
+        --bg-hover: var(--color-background-tertiary, #eef2f7);
+        --text: var(--color-text-primary, #1f1f1f);
+        --text-sub: var(--color-text-secondary, #5f6368);
+        --border: var(--color-border-secondary, #e5e7eb);
+        --border-strong: var(--color-border-primary, #d1d5db);
+        --switch-track: var(--color-border-primary, #cbd5e1);
+      }
+      :root[data-theme="dark"],
+      [data-theme="dark"] {
+        --bg: var(--color-background-primary, #141619);
+        --bg-card: var(--color-background-secondary, #1c1f24);
+        --bg-subtle: var(--color-background-secondary, #23272e);
+        --bg-hover: var(--color-background-tertiary, #2a2f38);
+        --text: var(--color-text-primary, #e6e8ec);
+        --text-sub: var(--color-text-secondary, #9aa0a6);
+        --border: var(--color-border-secondary, #2e333b);
+        --border-strong: var(--color-border-primary, #3c424d);
+        --switch-track: var(--color-border-primary, #4b5260);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+        font-size: 13px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+      }
+      .shell {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        padding: 12px 14px;
+        gap: 12px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+      .brand-title {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 500;
+        background: var(--bg-subtle);
+        color: var(--text-sub);
+        border: 1px solid var(--border);
+      }
+      .status-pill.on {
+        background: var(--color-background-success, rgba(22, 163, 74, 0.12));
+        color: var(--color-text-success, #15803d);
+        border-color: var(--color-border-success, rgba(22, 163, 74, 0.3));
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        display: inline-block;
+      }
+      .dot.pulse {
+        animation: pulse 1.4s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.85); }
+      }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--text-sub);
+      }
+      .icon-btn {
+        appearance: none;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-sub);
+        border-radius: 6px;
+        padding: 3px 8px;
+        font-size: 11px;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+      }
+      .icon-btn:hover {
+        background: var(--bg-subtle);
+        color: var(--text);
+      }
+      .tabs {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        gap: 8px;
+      }
+      .tab-list {
+        display: flex;
+        gap: 16px;
+      }
+      .tab-btn {
+        appearance: none;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 6px 2px;
+        margin-bottom: -1px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-sub);
+        cursor: pointer;
+      }
+      .tab-btn.active {
+        color: var(--text);
+        border-bottom-color: var(--color-ring-info, #2563eb);
+        font-weight: 600;
+      }
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 0;
+      }
+      .toggle-row + .toggle-row {
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+      }
+      .toggle-title {
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .toggle-desc {
+        font-size: 12px;
+        color: var(--text-sub);
+        margin-top: 2px;
+      }
+      .switch {
+        position: relative;
+        width: 38px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: var(--switch-track);
+        cursor: pointer;
+        transition: background 0.18s;
+      }
+      .slider::before {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        left: 3px;
+        top: 3px;
+        border-radius: 50%;
+        background: var(--bg);
+        transition: transform 0.18s;
+      }
+      .switch input:checked + .slider {
+        background: var(--color-text-success, #16a34a);
+      }
+      .switch input:checked + .slider::before {
+        transform: translateX(16px);
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .action-row {
+        display: flex;
+        gap: 8px;
+      }
+      .input {
+        flex: 1;
+        min-width: 0;
+        padding: 6px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 12px;
+        font-family: inherit;
+      }
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 7px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        background: var(--bg-hover);
+      }
+      .btn-primary {
+        background: var(--color-background-info, #2563eb);
+        color: var(--color-text-inverse, #ffffff);
+        border-color: transparent;
+      }
+      .btn-primary:hover {
+        opacity: 0.92;
+      }
+      .task-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .task-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+      }
+      .task-item.done {
+        opacity: 0.78;
+      }
+      .task-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .task-left {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      .task-id {
+        font-weight: 600;
+        font-size: 11px;
+        color: var(--text-sub);
+      }
+      .task-title {
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 1px 7px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 500;
+        background: var(--bg-hover);
+        color: var(--text-sub);
+        flex-shrink: 0;
+      }
+      .badge.running {
+        background: var(--color-background-warning, rgba(217, 119, 6, 0.14));
+        color: var(--color-text-warning, #b45309);
+      }
+      .badge.done {
+        background: var(--color-background-success, rgba(22, 163, 74, 0.12));
+        color: var(--color-text-success, #15803d);
+      }
+      .badge.failed {
+        background: var(--color-background-danger, rgba(220, 38, 38, 0.12));
+        color: var(--color-text-danger, #b91c1c);
+      }
+      .task-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+        color: var(--text-sub);
+      }
+      .task-summary {
+        font-size: 12px;
+        color: var(--text-sub);
+      }
+      .empty {
+        text-align: center;
+        padding: 24px 14px;
+        color: var(--text-sub);
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+      }
+      .empty p {
+        margin: 0 0 10px 0;
+      }
+      .toolbar {
+        display: flex;
+        justify-content: flex-end;
+        gap: 6px;
+      }
+      .toast {
+        font-size: 11px;
+        color: var(--color-text-info, #2563eb);
+        min-height: 16px;
+      }
+      .status-note {
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        background: var(--color-background-warning, rgba(217, 119, 6, 0.14));
+        color: var(--color-text-warning, #b45309);
+        border: 1px solid var(--color-border-warning, rgba(217, 119, 6, 0.3));
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="shell"></div>
+    <!-- APP_SCRIPT -->
+  </body>
+</html>

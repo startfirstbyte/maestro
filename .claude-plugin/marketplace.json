@@ -1,0 +1,12 @@
+{
+  "name": "maestro-hub",
+  "owner": { "name": "namnt" },
+  "description": "Marketplace của plugin Maestro cho Claude Code và Claude Desktop",
+  "plugins": [
+    {
+      "name": "maestro",
+      "source": "./",
+      "description": "Nhạc trưởng của session: điều phối nhiều agent để tiết kiệm token (orchestrate), phản biện kế hoạch khi planning (critical-thinking, mặc định tắt) và tự động review Pull Request (review-pr)."
+    }
+  ]
+}
