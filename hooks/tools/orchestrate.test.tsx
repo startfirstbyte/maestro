@@ -65,7 +65,13 @@ for (const surface of SURFACES)
     expect(await foot.find({ type: 'Text', text: /●/ })).toBeDefined()
 
     const sections = (await $.prompt.compose(compose(['Agent', 'Skill']))).sections
-    expect(sections.map(s => s.id)).toEqual(['intro', 'env', 'maestro:orchestrate'])
+    // Critical thinking cũng bật sẵn nên có mục của nó, đứng sau mục orchestrate.
+    expect(sections.map(s => s.id)).toEqual([
+      'intro',
+      'env',
+      'maestro:orchestrate',
+      'maestro:critical-thinking',
+    ])
     expect(sections[2]?.scope).toBe('session')
     // Tên có tiền tố plugin: `orchestrate` trần trùng skill cấp user.
     expect(sections[2]?.text).toMatch(/skill `maestro:orchestrate`/)
@@ -74,11 +80,15 @@ for (const surface of SURFACES)
     expect((await $.prompt.compose(compose(['Read', 'Bash']))).sections).toEqual(ENGINE_SECTIONS)
     expect((await $.prompt.compose(compose(['Agent'], ['teammate']))).sections).toEqual(ENGINE_SECTIONS)
 
-    // Tắt: system prompt giữ nguyên của engine.
+    // Tắt: không còn mục orchestrate (mục critical-thinking là công tắc khác).
     await view.press({ key: 'orchestrate' })
     expect((await view.find({ key: 'orchestrate' }))?.text).toBe('○ Tắt')
     expect(await foot.find({ type: 'Text', text: /●/ })).toBeUndefined()
-    expect((await $.prompt.compose(compose(['Agent']))).sections).toEqual(ENGINE_SECTIONS)
+    expect((await $.prompt.compose(compose(['Agent']))).sections.map(s => s.id)).toEqual([
+      'intro',
+      'env',
+      'maestro:critical-thinking',
+    ])
 
     // Bấm lần nữa: bật lại.
     await view.press({ key: 'orchestrate' })

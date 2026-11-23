@@ -14,7 +14,7 @@ Bạn (model hiện tại) là **master**: nghĩ, chia việc, chọn model, vi�
 ## 1. Lập kế hoạch
 - Chỉ đọc đủ ngữ cảnh để chia việc (cấu trúc thư mục, README, file được nhắc tới). Việc cần đọc rộng thì để thành một task cho model rẻ.
 - Chia yêu cầu thành task con. Mỗi task có: **mô tả**, **file liên quan**, **tiêu chí xong** (kiểm tra được), **phụ thuộc**.
-- **Phản biện kế hoạch (Critical thinking — mặc định TẮT):** nếu công tắc đang **Bật** hoặc người dùng yêu cầu phản biện, áp dụng skill `critical-thinking` (trên Claude gọi `maestro:critical-thinking`) cho bản nháp kế hoạch trước khi chia task, rồi chỉnh kế hoạch kèm mục "Đã phản biện" (3–6 dòng). Cách biết công tắc: trên Claude, system prompt có mục `# Chế độ Critical thinking (mod Maestro)` nghĩa là đang Bật, không có mục đó là Tắt; trên Antigravity xem `references/antigravity.md`. Công tắc **Tắt** thì bỏ qua bước này để tiết kiệm token.
+- **Phản biện kế hoạch (Critical thinking — mặc định BẬT):** nếu công tắc đang **Bật** hoặc người dùng yêu cầu phản biện, áp dụng skill `critical-thinking` (trên Claude gọi `maestro:critical-thinking`) cho bản nháp kế hoạch trước khi chia task, rồi chỉnh kế hoạch kèm mục "Đã phản biện" (3–6 dòng). Cách biết công tắc: trên Claude, system prompt có mục `# Chế độ Critical thinking (mod Maestro)` nghĩa là đang Bật, không có mục đó là Tắt; trên Antigravity xem `references/antigravity.md`. Công tắc **Tắt** thì bỏ qua bước này để tiết kiệm token.
 - Hiện kế hoạch dạng bảng ngắn rồi bắt đầu luôn; chỉ dừng hỏi khi yêu cầu mơ hồ đến mức chia sai sẽ phí công.
 
 | # | Task | Bậc model | Phụ thuộc | Xong khi |

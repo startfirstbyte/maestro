@@ -7,7 +7,7 @@ import { orchestrateSection } from './orchestrate'
 // Lệnh /maestro: kiểm tra Maestro đã được nạp. Session.start duy nhất của
 // mod: lệnh của các công cụ khác cũng đăng ký ở đây. Công tắc nằm trong
 // $.state (bộ nhớ của session, không ghi $.store) nên session mới tự bắt đầu
-// ở mặc định của atom: Orchestrate bật, Critical thinking tắt.
+// ở mặc định của atom: Orchestrate, Critical thinking và Auto review PR đều bật.
 export const registerMaestro = (on: On) => {
   on('session.start', async ($, e, next) => {
     await $.command.register({

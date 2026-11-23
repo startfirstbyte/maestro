@@ -35,7 +35,7 @@ const app = new App({ name: 'Maestro', version: __MAESTRO_VERSION__ }, {});
 
 let state: MaestroState = {
   orchestrateEnabled: true,
-  criticalThinkingEnabled: false,
+  criticalThinkingEnabled: true,
   autoReviewEnabled: true,
   lastReviewedPr: '',
   agents: [],
@@ -249,7 +249,7 @@ function renderTools(): string {
       <div class="toggle-row">
         <div>
           <div class="toggle-title">Critical thinking</div>
-          <div class="toggle-desc">Phản biện kế hoạch trước khi làm (giả định ẩn, pre-mortem). Tắt mặc định.</div>
+          <div class="toggle-desc">Phản biện kế hoạch trước khi làm (giả định ẩn, pre-mortem).</div>
         </div>
         <label class="switch">
           <input type="checkbox" data-toggle="critical" ${state.criticalThinkingEnabled ? 'checked' : ''} ${state.canCallTools ? '' : 'disabled'} />

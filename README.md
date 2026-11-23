@@ -7,7 +7,7 @@ Maestro là "nhạc trưởng" của một session Claude: bộ công cụ giúp
 | Công cụ | Làm gì | Mặc định |
 |---|---|---|
 | **Orchestrate** | Thêm vào system prompt chỉ dẫn dùng skill `maestro:orchestrate`: model chính lập kế hoạch, giao task con cho model rẻ hơn (`haiku`, `sonnet`) qua tool `Agent`, rồi kiểm tra và tổng hợp. | Bật |
-| **Critical thinking** | Khi lập kế hoạch, Claude phản biện bản nháp trước (giả định ẩn, pre-mortem, phương án khác, câu hỏi chặn). | Tắt |
+| **Critical thinking** | Khi lập kế hoạch, Claude phản biện bản nháp trước (giả định ẩn, pre-mortem, phương án khác, câu hỏi chặn). | Bật |
 | **Auto review PR** | Sau `gh pr create` (hoặc tool MCP tạo PR), nhắc Claude review PR đó ngay; chỉ báo kết quả, không đăng comment. | Bật |
 | **Panel Maestro** | Nút **Maestro** ở footer và lệnh `/agents`: tab Tools để bật/tắt ba công tắc, tab Agents liệt kê agent đang chạy với model, effort và thời gian. | |
 | `/maestro` | Kiểm tra Maestro đã được nạp. | |

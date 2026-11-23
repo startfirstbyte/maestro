@@ -45,7 +45,7 @@ function fakeEngine(on: Parameters<TestBody>[1], stored: Map<string, unknown>) {
   on('prompt.compose', () => ({ sections: ENGINE_SECTIONS }))
 }
 
-// Orchestrate bật sẵn nên luôn có mục của nó; chỉ xem mục critical-thinking.
+// Cả hai công tắc đều bật sẵn; ở đây chỉ xem mục critical-thinking.
 const criticalIds = async (
   $: Parameters<TestBody>[0],
   tools: string[],
@@ -56,7 +56,7 @@ const criticalIds = async (
     .filter(id => id === 'maestro:critical-thinking')
 
 for (const surface of SURFACES)
-  test(`${surface}: Critical thinking tắt sẵn; bật trong panel thì thêm mục phản biện`, async ($, on) => {
+  test(`${surface}: Critical thinking bật sẵn; tắt trong panel thì bỏ mục phản biện`, async ($, on) => {
     mock.clock(on, { now: 1000 })
     const stored = new Map<string, unknown>()
     fakeEngine(on, stored)
@@ -64,12 +64,7 @@ for (const surface of SURFACES)
 
     const view = await $.ui.mount(pane(surface))
     await view.press({ key: 'tab-tools' })
-    // Mặc định tắt: system prompt không có mục critical-thinking.
-    expect((await view.find({ key: 'critical' }))?.text).toBe('○ Tắt')
-    expect(await criticalIds($, ['Agent', 'Skill'])).toEqual([])
-
-    // Bật: có mục critical-thinking, scope session, nhắc phản biện khi planning.
-    await view.press({ key: 'critical' })
+    // Mặc định bật: có mục critical-thinking, scope session, nhắc phản biện khi planning.
     expect((await view.find({ key: 'critical' }))?.text).toBe('● Bật')
     const sections = (await $.prompt.compose(compose(['Agent', 'Skill']))).sections
     const critical = sections.find(s => s.id === 'maestro:critical-thinking')
@@ -81,16 +76,21 @@ for (const surface of SURFACES)
     expect(await criticalIds($, ['Read', 'Bash'])).toEqual([])
     expect(await criticalIds($, ['Agent'], ['teammate'])).toEqual([])
 
-    // Bấm lần nữa: tắt, system prompt không còn mục critical-thinking.
+    // Bấm: tắt, system prompt không còn mục critical-thinking.
     await view.press({ key: 'critical' })
     expect((await view.find({ key: 'critical' }))?.text).toBe('○ Tắt')
     expect(await criticalIds($, ['Agent'])).toEqual([])
+
+    // Bấm lần nữa: bật lại.
+    await view.press({ key: 'critical' })
+    expect((await view.find({ key: 'critical' }))?.text).toBe('● Bật')
+    expect(await criticalIds($, ['Agent'])).toEqual(['maestro:critical-thinking'])
     await view.unmount()
   })
 
-// Công tắc nằm trong $.state (bộ nhớ của session): bật rồi không để lại gì trong
-// $.store, nên session/tiến trình mới luôn bắt đầu ở mặc định (tắt).
-test('bật Critical thinking không ghi vào $.store', async ($, on) => {
+// Công tắc nằm trong $.state (bộ nhớ của session): tắt rồi không để lại gì trong
+// $.store, nên session/tiến trình mới luôn bắt đầu ở mặc định (bật).
+test('tắt Critical thinking không ghi vào $.store', async ($, on) => {
   mock.clock(on, { now: 1000 })
   const stored = new Map<string, unknown>()
   fakeEngine(on, stored)
@@ -99,7 +99,7 @@ test('bật Critical thinking không ghi vào $.store', async ($, on) => {
   const view = await $.ui.mount(pane('desktop'))
   await view.press({ key: 'tab-tools' })
   await view.press({ key: 'critical' })
-  expect((await view.find({ key: 'critical' }))?.text).toBe('● Bật')
+  expect((await view.find({ key: 'critical' }))?.text).toBe('○ Tắt')
   expect(stored.size).toBe(0)
   await view.unmount()
 })

@@ -18,7 +18,7 @@ const tick = atom({ plugin: 'maestro', key: 'agentsTick' } as const, 0)
 // khác thì cả module không nạp. Đổi khóa hay mặc định thì sửa cả hai nơi; test
 // panel ↔ system prompt (orchestrate.test, critical.test, review.test) bắt lệch.
 const isOrchestrateOn = atom({ plugin: 'maestro', key: 'isOrchestrateOn' } as const, true)
-const isCriticalOn = atom({ plugin: 'maestro', key: 'isCriticalOn' } as const, false)
+const isCriticalOn = atom({ plugin: 'maestro', key: 'isCriticalOn' } as const, true)
 const isAutoReviewOn = atom({ plugin: 'maestro', key: 'isAutoReviewOn' } as const, true)
 const reviewedPrs = atom({ plugin: 'maestro', key: 'reviewedPrs' } as const, [] as string[])
 // Tab đang chọn của panel: Tools (công tắc) hoặc Agents (danh sách agent).
@@ -359,7 +359,7 @@ export const registerAgents = (on: On) => {
             <Box flexDirection="column" flexShrink={1}>
               <Text bold>Critical thinking</Text>
               <Text dimColor wrap="wrap">
-                Phản biện kế hoạch trước khi làm (giả định ẩn, pre-mortem). Tắt mặc định.
+                Phản biện kế hoạch trước khi làm (giả định ẩn, pre-mortem).
               </Text>
             </Box>
             <Button

@@ -40,7 +40,7 @@ export function resolveDataDir(argv = process.argv, env = process.env, fallbackD
 
 export const DEFAULT_STATE = Object.freeze({
   orchestrateEnabled: true,
-  criticalThinkingEnabled: false,
+  criticalThinkingEnabled: true,
   autoReviewEnabled: true,
   criticalInjectedSessions: [],
   orchestrateDisabledSessions: [],

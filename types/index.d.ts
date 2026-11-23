@@ -29,7 +29,7 @@ declare module 'claude-code' {
       agentsTick: number
       // Công tắc Orchestrate của session: mỗi session mới bắt đầu là bật.
       isOrchestrateOn: boolean
-      // Công tắc Critical thinking: mặc định tắt; bật thì Claude phản biện kế hoạch khi planning.
+      // Công tắc Critical thinking: mặc định bật; bật thì Claude phản biện kế hoạch khi planning.
       isCriticalOn: boolean
       // Công tắc Auto review PR: bật thì mỗi PR Claude tạo được review ngay.
       isAutoReviewOn: boolean

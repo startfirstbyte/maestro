@@ -1,10 +1,10 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, PromptComposeSection } from 'claude-code'
 
-// Critical thinking: công tắc mặc định TẮT. Bật thì mọi session thêm một mục
+// Critical thinking: công tắc mặc định BẬT. Bật thì mọi session thêm một mục
 // system prompt bảo Claude phản biện chính kế hoạch của mình trong lúc planning
 // (plan mode, bước lập kế hoạch của skill orchestrate) trước khi trình bày hoặc
-// bắt tay làm. Mỗi session mới bắt đầu ở trạng thái tắt (mặc định của atom); bật
+// bắt tay làm. Mỗi session mới bắt đầu ở trạng thái bật (mặc định của atom); tắt
 // trong panel chỉ có hiệu lực đến hết session đó vì công tắc nằm trong $.state,
 // không ghi $.store.
 
@@ -12,7 +12,7 @@ export const SECTION_ID = 'maestro:critical-thinking'
 
 export const isCriticalOn = atom(
   { plugin: 'maestro', key: 'isCriticalOn' } as const,
-  false,
+  true,
 )
 
 export const CRITICAL_SECTION = [
