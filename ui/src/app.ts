@@ -76,8 +76,12 @@ function formatDuration(startedAt: number, endedAt?: number, now = Date.now()): 
 // "gemini-4-argon-medium"         -> { modelLabel: "Gemini 4 Argon", effortLabel: "Medium" }
 function parseModelName(rawName: string): { modelLabel: string; effortLabel: string } {
   const raw = (rawName || '').trim();
-  if (!raw || raw === 'unknown') {
+  const lower = raw.toLowerCase();
+  if (!raw || lower === 'unknown' || lower === 'auto' || lower === 'default') {
     return { modelLabel: 'Đang nhận diện…', effortLabel: '—' };
+  }
+  if (lower === 'inherit') {
+    return { modelLabel: 'Theo phiên', effortLabel: '—' };
   }
 
   const effMap: Record<string, string> = {
@@ -100,9 +104,9 @@ function parseModelName(rawName: string): { modelLabel: string; effortLabel: str
   // Strip internal suffixes like "-tiered" or date stamps "-20250929"
   base = base.replace(/-tiered$/i, '').replace(/-\d{8}$/, '');
 
-  // Format tokens nicely: "gemini-4-hydrogen" -> "Gemini 4 Hydrogen"
+  // Format tokens nicely: "gemini-4-hydrogen" -> "Gemini 4 Hydrogen", "flash_lite" -> "Flash Lite"
   const modelLabel = base
-    .split('-')
+    .split(/[-_]/)
     .filter(Boolean)
     .map((part) => (/^\d+(\.\d+)?$/.test(part) ? part : part.charAt(0).toUpperCase() + part.slice(1)))
     .join(' ');

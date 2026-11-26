@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_DATA_DIR = path.join(__dirname, '.data');
-const STALE_LOCK_MS = 2500;
-const LOCK_SLEEP_MS = 15;
-const LOCK_MAX_RETRIES = 40;
+const STALE_LOCK_MS = 3000;
+const LOCK_SLEEP_MS = 20;
+const LOCK_MAX_RETRIES = 200;
 const RENAME_MAX_RETRIES = 5;
 
 const sleepBuffer = new Int32Array(new SharedArrayBuffer(4));
@@ -46,6 +46,7 @@ export const DEFAULT_STATE = Object.freeze({
   orchestrateDisabledSessions: [],
   lastReviewedPr: '',
   pendingReviewPr: '',
+  pendingSpawns: [],
   agents: [],
   updatedAt: Date.now(),
 });
@@ -72,6 +73,9 @@ export function normalizeState(parsed) {
       : [],
     lastReviewedPr: typeof src.lastReviewedPr === 'string' ? src.lastReviewedPr : '',
     pendingReviewPr: typeof src.pendingReviewPr === 'string' ? src.pendingReviewPr : '',
+    pendingSpawns: Array.isArray(src.pendingSpawns)
+      ? src.pendingSpawns.filter((s) => s && typeof s === 'object').map((s) => ({ ...s }))
+      : [],
     agents: Array.isArray(src.agents)
       ? src.agents.filter((a) => a && typeof a === 'object').map((a) => ({ ...a }))
       : [],
