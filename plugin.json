@@ -1,7 +1,7 @@
 {
   "name": "maestro",
   "displayName": "Maestro",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Nhạc trưởng của session: bộ công cụ điều phối nhiều agent để tiết kiệm token (orchestrate), phản biện kế hoạch khi planning (critical-thinking, mặc định bật) và tự động review Pull Request (review-pr).",
   "author": {
     "name": "namnt"
