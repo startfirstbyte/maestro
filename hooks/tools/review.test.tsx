@@ -1,6 +1,8 @@
 import { expect, mock, test } from 'claude-code/testing'
 import type { TestBody } from 'claude-code/testing'
 
+import { spyState } from './spy-state'
+
 const SURFACES = ['terminal', 'desktop'] as const
 type Surface = (typeof SURFACES)[number]
 
@@ -67,7 +69,7 @@ async function run($: Engine, command: string, tool: 'Bash' | 'PowerShell' = 'Ba
 }
 
 for (const surface of SURFACES)
-  test(`${surface}: tạo PR thì gắn yêu cầu review; tắt trong panel thì thôi`, async ($, on) => {
+  test(`${surface}: tạo PR thì gắn yêu cầu review; panel không có công tắc`, async ($, on) => {
     mock.clock(on, { now: 1000 })
     fakeEngine(on)
     await $.session.start({ cwd: '/', surface, isInteractive: true })
@@ -87,30 +89,25 @@ for (const surface of SURFACES)
     const again = await run($, 'gh pr create --fill')
     expect(again).toEqual([])
 
-    // Panel: hàng Auto review PR ở tab Tools, nêu PR gần nhất; bấm để tắt.
+    // Panel không còn hàng Auto review PR: hành vi luôn bật.
     const view = await $.ui.mount(pane(surface))
     await view.press({ key: 'tab-tools' })
-    expect((await view.find({ key: 'auto-review' }))?.text).toBe('● Bật')
-    expect(await view.find({ type: 'Text', text: /gần nhất: #42/ })).toBeDefined()
-    await view.press({ key: 'auto-review' })
-    expect((await view.find({ key: 'auto-review' }))?.text).toBe('○ Tắt')
+    expect(await view.find({ key: 'auto-review' })).toBeUndefined()
+    expect(await view.find({ type: 'Text', text: /Auto review/ })).toBeUndefined()
     await view.unmount()
   })
 
 test('tắt Auto review PR hoặc lệnh lỗi thì không gắn reminder', async ($, on) => {
   mock.clock(on, { now: 1000 })
   fakeEngine(on)
+  const state = spyState(on)
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
 
   // PR đã tồn tại: gh báo lỗi, không review.
   const failed = await run($, 'gh pr create # exists')
   expect(failed).toEqual([])
 
-  const view = await $.ui.mount(pane('desktop'))
-  await view.press({ key: 'tab-tools' })
-  await view.press({ key: 'auto-review' })
-  await view.unmount()
-
+  state.seed('isAutoReviewOn', false)
   const created = await run($, 'gh pr create --fill', 'PowerShell')
   expect(created).toEqual([])
 })

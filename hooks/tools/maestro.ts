@@ -1,13 +1,14 @@
 import type { On } from 'claude-code'
 
 import { AGENTS_COMMAND } from './agents'
-import { criticalSection } from './critical'
 import { orchestrateSection } from './orchestrate'
+import { noteSession } from './session'
 
 // Lệnh /maestro: kiểm tra Maestro đã được nạp. Session.start duy nhất của
 // mod: lệnh của các công cụ khác cũng đăng ký ở đây. Công tắc nằm trong
 // $.state (bộ nhớ của session, không ghi $.store) nên session mới tự bắt đầu
 // ở mặc định của atom: Orchestrate, Critical thinking và Auto review PR đều bật.
+// Critical thinking không thêm gì vào system prompt (xem judge.ts).
 export const registerMaestro = (on: On) => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
@@ -15,24 +16,22 @@ export const registerMaestro = (on: On) => {
       description: 'Kiểm tra Maestro đã được nạp',
     })
     await $.command.register(AGENTS_COMMAND)
+    await noteSession($).catch(() => undefined)
 
     return next(e)
   })
 
-  // System prompt: mỗi công tắc bật thêm một mục. Chỉ luồng chính (có tool
+  // System prompt: Orchestrate bật thì thêm một mục. Chỉ luồng chính (có tool
   // Agent; subagent thường không có, nên không tự chia tiếp), bỏ qua bản nháp
   // của teammate.
   on('prompt.compose', async ($, e, next) => {
     const result = await next(e)
     if (!e.tools.includes('Agent') || e.traits.includes('teammate')) return result
 
-    const added = [await orchestrateSection($), await criticalSection($)].filter(
-      s => s !== undefined,
-    )
-    if (added.length === 0) return result
-    const ids = new Set(added.map(s => s.id))
+    const added = await orchestrateSection($)
+    if (added === undefined) return result
 
-    return { sections: [...result.sections.filter(s => !ids.has(s.id)), ...added] }
+    return { sections: [...result.sections.filter(s => s.id !== added.id), added] }
   })
 
   on('command.run', { command: 'maestro' }, async $ => {

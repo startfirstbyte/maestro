@@ -1,7 +1,7 @@
 {
   "name": "maestro",
   "version": "0.2.0",
-  "description": "Nhạc trưởng của session: điều phối nhiều agent để tiết kiệm token (orchestrate), phản biện kế hoạch khi planning (critical-thinking, mặc định bật) và tự động review Pull Request (review-pr).",
+  "description": "Nhạc trưởng của session: điều phối nhiều agent để tiết kiệm token (orchestrate, có cổng chọn model cho sub agent), trọng tài chấm báo cáo của sub agent (critical thinking: thêm một lần gọi model mỗi sub agent, mặc định Shadow chỉ ghi lại) và tự động review Pull Request (review-pr).",
   "author": { "name": "namnt" },
   "license": "MIT",
   "types": "./types/index.d.ts",

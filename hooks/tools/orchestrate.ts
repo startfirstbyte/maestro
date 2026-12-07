@@ -1,6 +1,8 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, PromptComposeSection } from 'claude-code'
 
+import { allowedModels } from './gate'
+
 // Chế độ Orchestrate: bật thì mọi session thêm một mục system prompt bảo Claude
 // làm theo skill orchestrate (Opus lập kế hoạch, giao task con cho Haiku/Sonnet).
 // Mọi session mới đều bật sẵn (mặc định của atom); tắt trong panel chỉ có hiệu
@@ -42,5 +44,12 @@ export async function toggleOrchestrate($: EngineInterface) {
 export async function orchestrateSection($: EngineInterface): Promise<PromptComposeSection | undefined> {
   if (!(await read($, isOrchestrateOn))) return undefined
 
-  return { id: SECTION_ID, text: ORCHESTRATE_SECTION, scope: 'session' }
+  const allowed = await allowedModels($)
+  // Cổng chỉ ép khi có ít nhất một model được chọn (gate.ts).
+  const gate =
+    allowed.length === 0
+      ? ''
+      : `\nModel được phép khi gọi tool Agent: ${allowed.join(', ')}. Spawn nêu model khác sẽ bị từ chối.`
+
+  return { id: SECTION_ID, text: ORCHESTRATE_SECTION + gate, scope: 'session' }
 }

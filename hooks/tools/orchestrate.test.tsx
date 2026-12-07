@@ -61,17 +61,11 @@ for (const surface of SURFACES)
     expect(await view.find({ key: 'orchestrate' })).toBeUndefined()
     await view.press({ key: 'tab-tools' })
     // Bật sẵn: có chấm ở footer và mục orchestrate trong system prompt.
-    expect((await view.find({ key: 'orchestrate' }))?.text).toBe('● Bật')
+    expect((await view.find({ key: 'orchestrate' }))?.text).toBe('● On')
     expect(await foot.find({ type: 'Text', text: /●/ })).toBeDefined()
 
     const sections = (await $.prompt.compose(compose(['Agent', 'Skill']))).sections
-    // Critical thinking cũng bật sẵn nên có mục của nó, đứng sau mục orchestrate.
-    expect(sections.map(s => s.id)).toEqual([
-      'intro',
-      'env',
-      'maestro:orchestrate',
-      'maestro:critical-thinking',
-    ])
+    expect(sections.map(s => s.id)).toEqual(['intro', 'env', 'maestro:orchestrate'])
     expect(sections[2]?.scope).toBe('session')
     // Tên có tiền tố plugin: `orchestrate` trần trùng skill cấp user.
     expect(sections[2]?.text).toMatch(/skill `maestro:orchestrate`/)
@@ -80,19 +74,15 @@ for (const surface of SURFACES)
     expect((await $.prompt.compose(compose(['Read', 'Bash']))).sections).toEqual(ENGINE_SECTIONS)
     expect((await $.prompt.compose(compose(['Agent'], ['teammate']))).sections).toEqual(ENGINE_SECTIONS)
 
-    // Tắt: không còn mục orchestrate (mục critical-thinking là công tắc khác).
+    // Tắt: không còn mục orchestrate.
     await view.press({ key: 'orchestrate' })
-    expect((await view.find({ key: 'orchestrate' }))?.text).toBe('○ Tắt')
+    expect((await view.find({ key: 'orchestrate' }))?.text).toBe('○ Off')
     expect(await foot.find({ type: 'Text', text: /●/ })).toBeUndefined()
-    expect((await $.prompt.compose(compose(['Agent']))).sections.map(s => s.id)).toEqual([
-      'intro',
-      'env',
-      'maestro:critical-thinking',
-    ])
+    expect((await $.prompt.compose(compose(['Agent']))).sections).toEqual(ENGINE_SECTIONS)
 
     // Bấm lần nữa: bật lại.
     await view.press({ key: 'orchestrate' })
-    expect((await view.find({ key: 'orchestrate' }))?.text).toBe('● Bật')
+    expect((await view.find({ key: 'orchestrate' }))?.text).toBe('● On')
     await view.unmount()
     await foot.unmount()
   })
@@ -108,7 +98,7 @@ test('tắt Orchestrate không ghi vào $.store', async ($, on) => {
   const view = await $.ui.mount(pane('desktop'))
   await view.press({ key: 'tab-tools' })
   await view.press({ key: 'orchestrate' })
-  expect((await view.find({ key: 'orchestrate' }))?.text).toBe('○ Tắt')
+  expect((await view.find({ key: 'orchestrate' }))?.text).toBe('○ Off')
   expect(stored.size).toBe(0)
   await view.unmount()
 })
